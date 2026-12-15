@@ -205,6 +205,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 [data-skin="y2k"] nav button[aria-current] svg{filter:none}
 [data-skin="y2k"] .sheet{border:2px solid var(--ink);border-bottom:0}
 [data-skin="y2k"] .grab{background-color:var(--ink)}
+/* barra fixa: só o conteúdo rola, a página não */
+html,body{height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+main{position:fixed;inset:0;max-width:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-inline:max(18px,calc((100% - 1044px)/2))}
+:root{padding-top:0}
+[data-skin="y2k"] main{background:linear-gradient(#4f72ff 0,#9dbbff 260px,#e8f0ff 520px,#fff 700px) 0 0/100% 700px no-repeat local,#fff}
 .hub{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 14px;max-width:520px;margin:6px auto 0;text-align:center}
 .hub p{width:100%;margin:6px 0 0;font-size:17px}
 .hub button{display:grid;justify-items:center;gap:12px;width:calc((100% - 28px)/3)}
@@ -489,7 +494,7 @@ function go(t){
   tab=t;SEC=0;
   $('#nav').style.setProperty('--i',Math.max(0,TABS.findIndex(x=>x[0]===t)));
   [...$('#nav').children].forEach((b,i)=>TABS[i][0]===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  ENTER=anim;try{render(true)}finally{ENTER=false}scrollTo(0,0);
+  ENTER=anim;try{render(true)}finally{ENTER=false}$('main').scrollTop=0;
 }
 for(const[id,label,d]of TABS){const b=h('button',{type:'button',onclick:()=>go(id)});b.innerHTML='<svg class="s" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';b.append(label);$('#nav').append(b)}
 
