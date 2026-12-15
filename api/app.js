@@ -31,21 +31,29 @@ module.exports = async (req, res) => {
       await redis(['HDEL', 'filmes', String((req.body || {}).id || '')]);
       return res.json({ ok: 1 });
     }
-    if (op === 'busca') {
+    if (['busca', 'tendencias', 'generos', 'descobrir', 'recomendados'].includes(op)) {
       const key = (process.env.TMDB_KEY || '').trim().replace(/^["']|["']$/g, '');
       if (!key) return res.status(500).json({ error: 'TMDB_KEY ausente' });
       const jwt = key.length > 40; // "API Read Access Token" em vez da "API Key" (v3)
-      const url = 'https://api.themoviedb.org/3/search/movie?include_adult=false&language=pt-BR&query=' + encodeURIComponent(req.query.q || '') + (jwt ? '' : '&api_key=' + encodeURIComponent(key));
-      const r = await fetch(url, jwt ? { headers: { Authorization: 'Bearer ' + key } } : undefined);
+      const tv = req.query.tipo === 'tv', media = tv ? 'tv' : 'movie';
+      const id = String(req.query.id || '').replace(/\D/g, '');
+      const path = { busca: 'search/' + media, tendencias: 'trending/' + media + '/week', generos: 'genre/' + media + '/list', descobrir: 'discover/' + media, recomendados: media + '/' + id + '/recommendations' }[op];
+      const p = new URLSearchParams({ include_adult: 'false', language: 'pt-BR' });
+      if (op === 'busca') p.set('query', req.query.q || '');
+      if (op === 'descobrir') { p.set('with_genres', String(req.query.genero || '').replace(/\D/g, '')); p.set('sort_by', 'popularity.desc'); }
+      if (!jwt) p.set('api_key', key);
+      const r = await fetch('https://api.themoviedb.org/3/' + path + '?' + p, jwt ? { headers: { Authorization: 'Bearer ' + key } } : undefined);
       if (!r.ok) {
         const d = await r.json().catch(() => ({}));
         console.error('TMDB', r.status, d.status_message);
         return res.status(502).json({ error: 'tmdb ' + r.status + (d.status_message ? ': ' + d.status_message : '') });
       }
       const j = await r.json();
-      return res.json((j.results || []).slice(0, 8).map(x => ({
-        key: 't' + x.id, title: x.title, year: (x.release_date || '').slice(0, 4),
-        overview: x.overview || '', poster: x.poster_path ? 'https://image.tmdb.org/t/p/w154' + x.poster_path : null
+      if (op === 'generos') return res.json(j.genres || []);
+      const img = (s, f) => f ? 'https://image.tmdb.org/t/p/' + s + f : null;
+      return res.json((j.results || []).slice(0, 18).map(x => ({
+        key: (tv ? 'tv' : 't') + x.id, media, title: x.title || x.name, year: (x.release_date || x.first_air_date || '').slice(0, 4),
+        overview: x.overview || '', poster: img('w342', x.poster_path), backdrop: img('w780', x.backdrop_path)
       })));
     }
     return res.status(400).json({ error: 'op' });
