@@ -10,8 +10,9 @@ async function redis(cmd) {
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const code = process.env.APP_CODE;
-  if (!code || req.headers['x-code'] !== code) return res.status(401).json({ error: 'codigo' });
+  const code = (process.env.APP_CODE || '').trim();
+  const sent = req.headers['x-code'] || req.query.c || '';
+  if (!code || sent !== code) return res.status(401).json({ error: code ? 'codigo incorreto' : 'APP_CODE ausente' });
   const op = req.query.op;
   try {
     if (op === 'list') {
@@ -31,10 +32,16 @@ module.exports = async (req, res) => {
       return res.json({ ok: 1 });
     }
     if (op === 'busca') {
-      const key = process.env.TMDB_KEY;
+      const key = (process.env.TMDB_KEY || '').trim().replace(/^["']|["']$/g, '');
       if (!key) return res.status(500).json({ error: 'TMDB_KEY ausente' });
-      const r = await fetch('https://api.themoviedb.org/3/search/movie?include_adult=false&language=pt-BR&api_key=' + encodeURIComponent(key) + '&query=' + encodeURIComponent(req.query.q || ''));
-      if (!r.ok) return res.status(502).json({ error: 'tmdb ' + r.status });
+      const jwt = key.length > 40; // "API Read Access Token" em vez da "API Key" (v3)
+      const url = 'https://api.themoviedb.org/3/search/movie?include_adult=false&language=pt-BR&query=' + encodeURIComponent(req.query.q || '') + (jwt ? '' : '&api_key=' + encodeURIComponent(key));
+      const r = await fetch(url, jwt ? { headers: { Authorization: 'Bearer ' + key } } : undefined);
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        console.error('TMDB', r.status, d.status_message);
+        return res.status(502).json({ error: 'tmdb ' + r.status + (d.status_message ? ': ' + d.status_message : '') });
+      }
       const j = await r.json();
       return res.json((j.results || []).slice(0, 8).map(x => ({
         key: 't' + x.id, title: x.title, year: (x.release_date || '').slice(0, 4),
