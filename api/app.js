@@ -59,7 +59,8 @@ module.exports = async (req, res) => {
       const img = (s, f) => f ? 'https://image.tmdb.org/t/p/' + s + f : null;
       return res.json((j.results || []).slice(0, 18).map(x => ({
         key: (tv ? 'tv' : 't') + x.id, media, title: x.title || x.name, year: (x.release_date || x.first_air_date || '').slice(0, 4),
-        overview: x.overview || '', poster: img('w342', x.poster_path), backdrop: img('w780', x.backdrop_path)
+        overview: x.overview || '', poster: img('w342', x.poster_path), backdrop: img('w780', x.backdrop_path),
+        nota: x.vote_average ? Math.round(x.vote_average * 10) / 10 : null
       })));
     }
     return res.status(400).json({ error: 'op' });
