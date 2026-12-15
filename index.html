@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
 :root{--g:227 185 92;--bg:#0b0a08;--surface:#15120d;--surface-2:#1d1913;--ink:#f5f0e4;--mute:#a39b8b;--dim:rgba(245,240,228,.17);--line:rgba(245,240,228,.085);--line-2:rgba(245,240,228,.15);--gold:#e3b95c;--gold-hi:#f6dc98;--gold-lo:#b98a30;
 --sans:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;--out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);--spring:cubic-bezier(.34,1.45,.64,1);
@@ -176,8 +176,44 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .hero .bg,.poster img{transform:none!important}.hero.rise .bg,.hero.rise .go::after,.rv .badge,.hero.rise>.badge,.poster.wait::after,.sk .t::after,.sk .m::after{animation:none!important}
 .card .poster,.go,.chips button,.who button,.who button::before,.seg .pill,nav::before,nav svg,.stars svg,.hero{transition-duration:.01ms!important}
 .sheet,.sheet.open{transform:translate(-50%,0);opacity:0;transition:opacity .2s,visibility 0s .2s}.sheet.open{opacity:1;transition:opacity .2s}}
+/* ===== interface Y2K (opcional) ===== */
+:root[data-skin="y2k"]{color-scheme:light;--g:255 95 176;--bg:#fff;--surface:#fff;--surface-2:#eef3ff;--ink:#0c0c12;--mute:#4a5070;--dim:rgba(12,12,18,.2);--line:rgba(12,12,18,.18);--line-2:#0c0c12;--gold:#e8338f;--gold-hi:#a80f60;--gold-lo:#c41e74;--pill:linear-gradient(180deg,#ffeaf5,#ffa6d3 45%,#ff63b1);--serif:"Instrument Serif","Times New Roman",serif;background:#4f72ff}
+[data-skin="y2k"] body{background:linear-gradient(#4f72ff 0,#9dbbff 260px,#e8f0ff 520px,#fff 700px)}
+[data-skin="y2k"] body::before{position:absolute;height:700px;background:repeating-linear-gradient(transparent 0 9px,rgba(255,255,255,.16) 9px 11px);-webkit-mask:linear-gradient(transparent,#000 40%,transparent);mask:linear-gradient(transparent,#000 40%,transparent)}
+[data-skin="y2k"] body::after{background:linear-gradient(transparent,#6f8dff)}
+[data-skin="y2k"] header{text-align:center;padding:26px 0 0}
+[data-skin="y2k"] h1{position:relative;display:inline-block;padding:0 8px;font:400 clamp(52px,15vw,84px)/1 var(--serif);letter-spacing:-.035em;transform:scaleY(1.18);background:none;color:#fff;-webkit-text-fill-color:#fff;text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);filter:none;animation:none}
+[data-skin="y2k"] h1::after{content:"";position:absolute;inset:30% -8px 24%;border:2px solid #fff;border-radius:50%;box-shadow:1px 1px 0 var(--ink);transform:rotate(-3deg);pointer-events:none}
+[data-skin="y2k"] #count{margin-top:14px;color:var(--ink)}
+[data-skin="y2k"] h2{font:400 30px/1 var(--serif)}
+[data-skin="y2k"] :is(.go,.chips button[aria-pressed="true"],.who button[aria-pressed="true"],.hub span){color:var(--ink);background:var(--pill);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink),inset 0 2px 0 rgba(255,255,255,.8)}
+[data-skin="y2k"] :is(.go,.hub span){font:400 21px/1.1 var(--serif)}
+[data-skin="y2k"] :is(.chips button,.who button,.field,.stats div,.seg){background-color:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+[data-skin="y2k"] :is(.chips button,.who button)[aria-pressed="true"]{background:var(--pill);box-shadow:2px 2px 0 var(--ink)}
+[data-skin="y2k"] .seg{border-radius:999px}
+[data-skin="y2k"] .seg .pill{border-radius:999px;background:var(--pill);box-shadow:inset 0 0 0 1.5px var(--ink)}
+[data-skin="y2k"] .seg button[aria-pressed="true"]{color:var(--ink)}
+[data-skin="y2k"] :is(.card .poster,.hero){border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--ink)}
+[data-skin="y2k"] .hero::before{background:linear-gradient(transparent 25%,rgba(255,255,255,.85) 62%,#fff)}
+[data-skin="y2k"] .hero .t{text-shadow:none;font-family:var(--serif);font-weight:400}
+[data-skin="y2k"] .hero .ov{color:var(--ink)}
+[data-skin="y2k"] :is(.badge,.hero .m){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+[data-skin="y2k"] :is(.sk .t,.sk .m){background:#dbe4ff}
+[data-skin="y2k"] nav{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+[data-skin="y2k"] nav::before{background:var(--pill);box-shadow:inset 0 0 0 1.5px var(--ink)}
+[data-skin="y2k"] nav button{color:var(--ink)}
+[data-skin="y2k"] nav button[aria-current] svg{filter:none}
+[data-skin="y2k"] .sheet{border:2px solid var(--ink);border-bottom:0}
+[data-skin="y2k"] .grab{background-color:var(--ink)}
+.hub{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 14px;max-width:520px;margin:6px auto 0;text-align:center}
+.hub p{width:100%;margin:6px 0 0;font-size:17px}
+.hub button{display:grid;justify-items:center;gap:12px;width:calc((100% - 28px)/3)}
+.hub button:nth-of-type(-n+2){width:calc((100% - 14px)/2.3)}
+.hub svg{width:100%;max-width:124px;height:auto;stroke:#0c0c12;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(3px 3px 0 rgba(12,12,18,.9))}
+.hub span{display:block;width:100%;padding:6px 4px 8px;border-radius:999px;white-space:nowrap}
+.hub button:active{transform:scale(.95)}
 </style>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('geno_theme')||''}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('geno_theme')||'';document.documentElement.dataset.skin=localStorage.getItem('geno_skin')||''}catch(e){}</script>
 </head>
 <body>
 <main>
@@ -264,7 +300,25 @@ const badge=n=>{const b=h('span',{class:'badge'});b.innerHTML=STAR;b.append(fmt(
 const ratePoster=r=>{const p=poster({...r,poster:big(r.poster)});if(r.nota)p.append(badge(r.nota));return p};
 /* ---------- tema ---------- */
 const THEME=()=>{try{return localStorage.getItem('geno_theme')||''}catch(e){return''}};
-function setTheme(t){try{localStorage.setItem('geno_theme',t)}catch(e){}document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='rosa'?'#0d0a0c':'#0b0a08'}
+function setTheme(t){try{localStorage.setItem('geno_theme',t)}catch(e){}document.documentElement.dataset.theme=t;paintBar()}
+/* ---------- interface Y2K ---------- */
+const SKIN=()=>document.documentElement.dataset.skin||'';
+function paintBar(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKIN()==='y2k'?'#4f72ff':THEME()==='rosa'?'#0d0a0c':'#0b0a08'}
+function setSkin(v){try{localStorage.setItem('geno_skin',v)}catch(e){}document.documentElement.dataset.skin=v;paintBar();render(true)}
+const ART={
+  explore:'<circle cx="50" cy="50" r="32" fill="#6f8dff"/><path fill="#b9f0ff" d="M34 30l20-6 6 14-16 8zM52 56l18 4-10 18z"/><ellipse cx="50" cy="52" rx="46" ry="13" fill="none" transform="rotate(-18 50 52)"/>',
+  search:'<path fill="#c9ced8" d="M60 68l10-10 24 24-10 10z"/><circle cx="42" cy="40" r="32" fill="#ff8cc6"/><circle cx="42" cy="40" r="20" fill="#e6f6ff"/>',
+  want:'<path fill="none" d="M34 8l16 18L68 6"/><rect x="8" y="26" width="84" height="64" rx="12" fill="#c9ced8"/><rect x="17" y="35" width="52" height="46" rx="8" fill="#6f8dff"/><path fill="#fff" d="M35 47l20 11-20 11z"/><circle cx="80" cy="46" r="5" fill="#ff63b1"/><circle cx="80" cy="64" r="5" fill="#fff"/>',
+  seen:'<path fill="#ffa6d3" d="M8 28h84v15a9 9 0 000 18v15H8V61a9 9 0 000-18z" transform="rotate(-10 50 52)"/><path fill="#fff" d="M50 34l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z"/>',
+  me:'<path fill="#ff63b1" d="M50 88C10 62 4 38 18 22c10-11 25-8 32 6 7-14 22-17 32-6 14 16 8 40-32 66z"/><path fill="none" stroke-width="5" d="M24 38q2-12 14-12"/>'
+};
+function hub(){
+  const item=(k,label,to)=>{const b=h('button',{type:'button',onclick:to});b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+ART[k]+'</svg>';b.append(h('span',{},label));return b};
+  return h('div',{class:'hub'},h('p',{},'O que vocês querem fazer?'),
+    item('explore','Explorar',()=>go('explore')),item('search','Buscar',()=>go('search')),
+    item('want','Para ver',()=>{listI=0;go('list')}),item('seen','Já vimos',()=>{listI=1;go('list')}),item('me','Perfil',()=>go('me')));
+}
+
 /* ---------- nota e elenco (TMDB) ---------- */
 function facts(m){
   const el=h('div',{class:'facts'});
@@ -361,7 +415,7 @@ function home(){
   const top=wanted(),top0=h('div'),rc=CODE()&&recs();
   if(top[0])top0.append(hero(top[0]));
   else if(CODE())remote('tendencias',{tipo:'movie'}).then(a=>a[0]&&top0.append(hero(a[0],true))).catch(()=>{});
-  return [top0,
+  return [SKIN()==='y2k'?hub():null,top0,
     top.length?section('Para ver',top,'grid'):empty(loaded?'Nada na fila ainda. Escolham o primeiro título em Explorar ou Buscar.':'Carregando…'),
     watched().length?section('Já vimos',watched()):null,
     rc?section('Recomendados para vocês',rc,'rail','Sem recomendações novas por enquanto.'):null,
@@ -408,7 +462,8 @@ function profile(){
     rv(h('div',{class:'stats'}, stat(wanted().length,'para ver'),stat(s.length,s.length===1?'visto':'vistos'),
       stat(r.length?fmt(Math.round(r.reduce((a,m)=>a+m.rating,0)/r.length*10)/10):'—','nota média'),
       stat(movies.filter(m=>m.media==='tv').length,'séries na lista'))),
-    h('div',{class:'lbl'},'Cor do destaque'),seg(['Dourado','Rosa'],THEME()==='rosa'?1:0,i=>setTheme(i?'rosa':'')),
+    h('div',{class:'lbl'},'Interface'),seg(['Cinema','Y2K'],SKIN()==='y2k'?1:0,i=>setSkin(i?'y2k':'')),
+    ...(SKIN()==='y2k'?[]:[h('div',{class:'lbl'},'Cor do destaque'),seg(['Dourado','Rosa'],THEME()==='rosa'?1:0,i=>setTheme(i?'rosa':''))]),
     h('div',{style:'height:22px'}),
     h('button',{type:'button',class:'go',onclick:()=>openCode(true)},'Código de acesso'),
     h('p',{class:'hint'},'Este produto usa a API da TMDB, mas não é endossado nem certificado pela TMDB.')];
@@ -507,7 +562,7 @@ function openAdd(r){
 }
 
 /* ---------- início ---------- */
-go('home');
+paintBar();go('home');
 function openCode(fromSettings){
   const inp=h('input',{class:'field',type:'password',placeholder:'Código de vocês',value:CODE(),autocomplete:'off','aria-label':'Código de acesso'});
   const go=h('button',{type:'button',class:'go',onclick:()=>{try{localStorage.setItem('geno_code',inp.value.trim())}catch(e){}closeSheet();load()}},'Entrar');
